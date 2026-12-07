@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#111813" />
+  <title>Hug Simulator 2026 — Yug Interactive Studios</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="sim-shell" class="sim-shell">
+    <!-- Top Diagnostic Bar -->
+    <header class="top-bar">
+      <span class="brand-label">YUG INTERACTIVE STUDIOS</span>
+      <div class="top-actions">
+        <button type="button" id="btn-patch-notes" class="pill-btn" aria-label="Open Engineering Changelog">
+          v1.1
+        </button>
+        <button type="button" id="btn-mute" class="pill-btn" aria-pressed="false" aria-label="Toggle Sound">
+          Sound: On
+        </button>
+      </div>
+    </header>
+
+    <!-- Primary Simulation Viewport -->
+    <main class="stage-container">
+      <!-- Active Module View (Viewfinder + Inline Live Technical Assessment + Action Row) -->
+      <div id="module-view" class="module-view hidden">
+        <div class="module-header">
+          <div class="module-head-row">
+            <span id="mod-kicker" class="status-badge">Module 01 / 03</span>
+            <h2 id="mod-title" class="module-title">The Approach</h2>
+          </div>
+          <div class="module-progress-track">
+            <div id="mod-progress-fill" class="module-progress-fill" style="width: 33%;"></div>
+          </div>
+        </div>
+
+        <!-- Recessed Viewfinder -->
+        <div class="viewfinder-card">
+          <div id="vf-status" class="vf-status">Observing subject...</div>
+          <svg id="sim-stage" class="sim-stage" viewBox="0 0 360 180" role="img" aria-label="Hug Simulator interactive viewfinder"></svg>
+        </div>
+
+        <!-- Inline Live Technical Assessment Card -->
+        <div id="assessment-card" class="assessment-card">
+          <div class="card-kicker">LIVE TECHNICAL ASSESSMENT</div>
+          <p id="assess-instruction" class="assess-instruction"></p>
+          <div id="assess-readout" class="assess-readout"></div>
+          <div id="assess-feedback" class="assess-feedback hidden"></div>
+        </div>
+
+        <!-- Thumb-Zone Action Row (1 to 3 buttons max) -->
+        <div id="action-row" class="action-row"></div>
+      </div>
+
+      <!-- Screen Overlay (Opening, Loading, Completion Assessment / Certificate) -->
+      <div id="screen-overlay" class="screen-overlay"></div>
+
+      <!-- Restrained Achievement Toast -->
+      <div id="achievement-toast" class="achievement-toast hidden" role="status" aria-live="polite">
+        <span class="toast-dot" aria-hidden="true"></span>
+        <span class="toast-label">Badge:</span>
+        <strong id="toast-name" class="toast-name"></strong>
+      </div>
+    </main>
+  </div>
+
+  <!-- Engineering Changelog & Issue Tracker Sheet -->
+  <div id="patch-modal" class="sheet-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="patch-modal-title">
+    <div class="sheet-card">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="sheet-header">
+        <h2 id="patch-modal-title" class="sheet-title">Engineering Changelog</h2>
+        <button type="button" id="btn-close-patch" class="pill-btn">Close</button>
+      </div>
+      <div id="patch-modal-body" class="sheet-body"></div>
+    </div>
+  </div>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

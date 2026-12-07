@@ -1,0 +1,21 @@
+export const PALETTE = {
+  bgCanvas: '#111813',
+  surfaceCard: '#1A251D',
+  surfaceElevated: '#212F25',
+  borderSubtle: '#27372B',
+  textIvory: '#ECECE2',
+  textSage: '#8EA895',
+  accentSage: '#9EC59B',
+  charTeal: '#466A61',
+  charTealDark: '#36544D',
+  charTerracotta: '#BA836D',
+  charTerracottaDark: '#9A6753',
+  charSlateBlue: '#6C849B',
+  charTaupe: '#7F7471',
+  charSkin: '#D8B19B',
+  charHair: '#332721',
+  accentAlert: '#E38A74',
+  accentAmber: '#D9A86C',
+  ivoryPaper: '#F2EFE9',
+  forestInk: '#16231B'
+};
